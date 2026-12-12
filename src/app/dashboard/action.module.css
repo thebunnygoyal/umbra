@@ -1,0 +1,183 @@
+/* tastemaker-stamp: screen=transactional-form | mood=premium-fintech(ember/vortex) | palette=locked | contrast=text-safe */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Uniswap-style: one card, centered on the page, no permanent side panel. */
+.centerWrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cardHeadRow { display: flex; align-items: center; gap: 10px; }
+.cardHeadRow .tabRow { flex: 1; }
+
+/* Uniswap-style tab switcher: one card, three directions */
+.tabRow { display: flex; gap: 6px; padding: 3px; background: var(--surface-2); border-radius: 12px; }
+.tabBtn {
+  flex: 1;
+  padding: 9px 0;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  font-family: var(--font-body), sans-serif;
+}
+.tabBtnActive { background: var(--surface); color: var(--text); }
+
+/* Info "i": rules live behind a hover instead of a permanent panel. Wrapper (not the
+   button) gets :focus-within so keyboard users tabbing to the button also reveal it. */
+.infoWrap { position: relative; display: inline-flex; flex: none; }
+.infoTrigger {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  font-style: italic;
+  font-family: var(--font-body), sans-serif;
+  cursor: help;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.infoTooltip {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  width: 260px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .infoTooltip { transition: opacity 120ms ease, transform 120ms ease; }
+}
+.infoWrap:hover .infoTooltip,
+.infoWrap:focus-within .infoTooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.infoTooltipTitle { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; color: var(--muted); text-transform: capitalize; }
+.infoTooltipList { margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text); line-height: 1.5; }
+
+/* Flow diagram: From -> To, each side tinted by direction */
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.flowNode {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.flowNodePublic { background: var(--surface-2); }
+.flowNodePrivate { background: rgba(255, 90, 46, 0.08); border-color: rgba(255, 90, 46, 0.25); }
+.flowLabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.flowValue { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+.flowArrow { font-size: 20px; color: var(--primary); flex: none; }
+
+.amountRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.amountBig { font-size: 2rem; font-weight: 800; line-height: 1; }
+.amountInput {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  font-family: var(--font-body), sans-serif;
+}
+.amountToken {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.hint { font-size: 12.5px; color: var(--muted); }
+
+.iconBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  flex: none;
+}
+.iconBadgeAccent { color: var(--primary); border-color: rgba(255, 90, 46, 0.3); background: rgba(255, 90, 46, 0.08); }
+
+.pageHead { display: flex; align-items: center; gap: 12px; }
+.pageHeadText h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.pageHeadText p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+.balancesList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.balanceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 600;
+}

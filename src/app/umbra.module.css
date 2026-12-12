@@ -1,0 +1,309 @@
+/* tastemaker-stamp: macrostructure=bento-dashboard-showcase | archetypes=nav-pill,hero-video+floating-mockup,steps+connector,icon-card-grid,app-embed,credit-footer | mood=premium-fintech(ember/vortex) | palette=locked(.tastemaker/style-lock.md, extracted from design/assets) | contrast=text-safe | beats=hook,how-it-works,why,app,close (5) */
+
+.page {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Ambient glow: continues the hero video's ember mood down the rest of the
+   page instead of cutting hard to flat black. Fixed (no repaint on scroll),
+   very low opacity — a warmth, not a shape. The hero's own opaque video
+   covers this same layer while it's in view, so there's no double-up there. */
+.ambientGlow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 700px at 12% 15%, rgba(255, 90, 46, 0.07), transparent 60%),
+    radial-gradient(1000px 800px at 88% 45%, rgba(178, 58, 23, 0.06), transparent 60%),
+    radial-gradient(800px 700px at 20% 90%, rgba(255, 90, 46, 0.05), transparent 60%);
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* --- Nav: fixed, translucent, floats over the hero video ------------------ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: rgba(10, 10, 10, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(51, 48, 46, 0.6);
+}
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px;
+}
+.wordmark {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+.navLinks {
+  display: none;
+  gap: 8px;
+  font-size: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px;
+}
+.navLinks a { color: var(--muted); padding: 8px 16px; border-radius: 999px; }
+@media (hover: hover) and (pointer: fine) {
+  .navLinks a:hover { color: var(--text); }
+}
+@media (min-width: 820px) { .navLinks { display: flex; } }
+
+/* --- Hero: video bg + floating dashboard mockup --------------------------- */
+.hero {
+  position: relative;
+  /* Nav is fixed/floating now (~78px tall) — hero needs real clearance below
+     it, not just section rhythm. Pivotal section per style-lock's spacing
+     rule: space-32-48 (128-192px), not the connective-section default. */
+  padding: 176px 24px 0;
+  overflow: hidden;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(60% 50% at 50% 30%, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.55) 65%, var(--bg) 100%),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.15), var(--bg) 96%);
+}
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  background: rgba(255, 90, 46, 0.1);
+  border: 1px solid rgba(255, 90, 46, 0.3);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-bottom: 24px;
+}
+.h1 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.lede {
+  margin: 20px 0 32px;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.heroCtas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
+.btnGhost {
+  display: inline-flex; align-items: center; padding: 13px 22px;
+  border: 1px solid var(--border); border-radius: 999px; color: var(--text); font-weight: 600; font-size: 0.92rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btnGhost:hover { border-color: var(--primary); color: var(--primary); }
+}
+
+.dashboardFloat {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin-top: 56px;
+  padding: 0 0 80px;
+}
+.dashboardImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.55));
+}
+
+/* --- Sections --------------------------------------------------------------- */
+.section { position: relative; padding: 96px 24px; max-width: 1200px; margin: 0 auto; }
+.sectionHead { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+.sectionHead .eyebrow { margin-left: auto; margin-right: auto; }
+.h2 {
+  font-family: var(--font-display), sans-serif; font-weight: 800;
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem); line-height: 1.15; color: var(--text);
+}
+
+/* --- Positioning: "what category is this" (terminal card + privacy card -> Umbra) --- */
+.positionGrid { display: grid; gap: 16px; align-items: stretch; max-width: 920px; margin: 0 auto; }
+@media (min-width: 760px) { .positionGrid { grid-template-columns: 1fr auto 1fr; } }
+.positionCard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 28px 24px; display: flex; flex-direction: column; gap: 12px;
+}
+.positionCard svg { width: 26px; height: 26px; }
+.positionCard h3 { font-size: 1.02rem; color: var(--text); }
+.positionCard p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+.positionCard .tag {
+  align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); background: var(--inset); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+}
+.positionMerge { display: flex; align-items: center; justify-content: center; padding: 8px 0; }
+@media (min-width: 760px) { .positionMerge { flex-direction: column; } }
+.positionMerge svg { width: 22px; height: 22px; opacity: 0.6; transform: rotate(90deg); }
+@media (min-width: 760px) { .positionMerge svg { transform: none; } }
+.positionResult {
+  grid-column: 1 / -1; background: linear-gradient(155deg, rgba(255,90,46,0.12), rgba(178,58,23,0.06));
+  border: 1px solid rgba(255,90,46,0.35); border-radius: 20px; padding: 28px 24px; text-align: center;
+}
+.positionResult h3 { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--primary); margin-bottom: 8px; }
+.positionResult p { font-size: 0.92rem; color: var(--text); opacity: 0.9; max-width: 46ch; margin: 0 auto; }
+
+/* how-it-works: two tagged tracks (trading = everyday, launching = occasional) */
+.sectionGrid { display: grid; gap: 56px; align-items: center; }
+@media (min-width: 960px) { .sectionGrid { grid-template-columns: 1.1fr 0.9fr; } }
+.sectionText .h2 { margin-bottom: 12px; }
+.sectionSub { font-size: 0.95rem; color: var(--muted); line-height: 1.55; margin-bottom: 32px; max-width: 48ch; }
+.track { margin-bottom: 32px; }
+.track:last-child { margin-bottom: 0; }
+.trackHead { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.trackHead h4 { font-size: 0.95rem; color: var(--text); font-weight: 700; }
+.trackTag {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  border-radius: 999px; padding: 3px 9px;
+}
+.trackTag.everyday { color: var(--primary); background: rgba(255,90,46,0.12); border: 1px solid rgba(255,90,46,0.3); }
+.trackTag.occasional { color: var(--muted); background: var(--inset); border: 1px solid var(--border); }
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.step { display: flex; gap: 16px; align-items: flex-start; }
+.stepNum {
+  font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 1rem;
+  color: var(--primary); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; width: 40px; height: 40px; display: grid; place-items: center; flex: none;
+}
+.step h3 { font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+.step p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.connectorWrap { display: flex; justify-content: center; }
+.connectorImg { width: 100%; max-width: 420px; height: auto; }
+
+/* why-umbra icon card grid */
+.whyGrid { display: grid; gap: 20px; }
+@media (min-width: 640px) { .whyGrid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .whyGrid { grid-template-columns: repeat(4, 1fr); } }
+.whyCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px;
+}
+.whyIconBadge {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(155deg, var(--primary), var(--accent));
+  display: grid; place-items: center;
+  margin-bottom: 20px;
+}
+.whyIconBadge svg path { fill: var(--on-primary) !important; }
+.whyCard h3 { font-size: 1.02rem; color: var(--text); margin-bottom: 8px; }
+.whyCard p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+/* --- FAQ ------------------------------------------------------------------ */
+.faqList { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faqItem { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.faqQuestion {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; background: none; border: none; text-align: left; cursor: pointer;
+  font-family: var(--font-body), sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--text);
+}
+.faqIcon {
+  flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--primary); transition: transform 160ms ease;
+}
+.faqIcon svg { width: 14px; height: 14px; }
+.faqIcon svg path { fill: var(--on-primary) !important; }
+.faqItem[data-open="true"] .faqIcon { transform: rotate(180deg); }
+.faqAnswer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease; }
+.faqItem[data-open="true"] .faqAnswer { grid-template-rows: 1fr; }
+.faqAnswerInner { overflow: hidden; }
+.faqAnswerInner p { padding: 0 24px 20px; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+/* --- Close CTA -------------------------------------------------------------- */
+.ctaCard {
+  position: relative; overflow: hidden; max-width: 1080px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 28px;
+  padding: 72px 24px; text-align: center;
+}
+.ctaLines { position: absolute; inset: 0; opacity: 0.5; pointer-events: none; }
+.ctaGlow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(50% 60% at 85% 100%, rgba(255,90,46,0.25), transparent 70%);
+}
+.ctaCard h2 { position: relative; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--text); margin-bottom: 12px; }
+.ctaCard p { position: relative; font-size: 1rem; color: var(--muted); margin-bottom: 32px; }
+.ctaCard .heroCtas { position: relative; }
+
+/* --- Footer ------------------------------------------------------------------ */
+.footer { position: relative; border-top: 1px solid var(--border); padding: 64px 24px 40px; }
+.footerGrid { display: grid; gap: 40px; max-width: 1200px; margin: 0 auto 48px; }
+@media (min-width: 760px) { .footerGrid { grid-template-columns: 1.3fr 1fr 1fr; } }
+.footerBrand .wordmark { display: inline-block; margin-bottom: 12px; }
+.footerBrand p { font-size: 0.9rem; color: var(--muted); max-width: 32ch; line-height: 1.5; margin-bottom: 20px; }
+.footerCol h4 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); margin-bottom: 16px; }
+.footerCol ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footerCol a { font-size: 0.9rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.footerCol a:hover { color: var(--primary); }
+.footerCol a svg { width: 14px; height: 14px; }
+
+.creditStamp {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px; padding: 8px 18px 8px 14px; font-size: 13px; color: var(--text); font-weight: 600;
+}
+.creditStamp svg { width: 16px; height: 16px; }
+.footerBottom {
+  max-width: 1200px; margin: 0 auto; padding-top: 32px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.footerLinks { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.footerLinks a { color: var(--primary); }
+.footerLinks a:hover { text-decoration: underline; }
+.footerDot { color: var(--border); }
+
+/* Motion is GSAP + ScrollTrigger now (page.tsx), not CSS transitions — targets
+   are the js-eyebrow/js-h1/js-lede/js-ctas/js-dashboard/js-scroll-fade/
+   js-stagger-group hooks. GSAP owns the hidden->visible state directly (set
+   before paint via useLayoutEffect), so no CSS opacity:0 fallback is needed
+   here, and reduced-motion is handled in JS via gsap.matchMedia(). */

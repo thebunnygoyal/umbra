@@ -1,0 +1,233 @@
+/* tastemaker-stamp: screen=app-shell | mood=premium-fintech(ember/vortex) | palette=locked(.tastemaker/style-lock.md) | contrast=text-safe | motion=app-shell track (staggered card entrance on data-load, panel/route transitions — no scroll timeline, there's nothing to scroll-tell in a shell) */
+
+.shell {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  background: var(--bg);
+  color: var(--text);
+  isolation: isolate;
+}
+
+/* Ambient depth: a quiet green-tinted glow behind the content column, so charts/cards
+   have something to sit on besides flat black. Fixed behind everything (z-index -1),
+   never intercepts clicks. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 78% 0%, rgba(111, 191, 122, 0.10), transparent 65%),
+    radial-gradient(45% 40% at 15% 85%, rgba(255, 90, 46, 0.06), transparent 70%);
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  width: 240px;
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 28px 20px;
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+.sideTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wordmark {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  padding: 0 8px;
+}
+.collapseToggle {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.collapseToggle:hover { color: var(--text); border-color: var(--primary); }
+.sideNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sideNavItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.sideNavItem:hover { background: var(--surface-2); color: var(--text); }
+.sideNavItemActive,
+.sideNavItemActive:hover {
+  background: var(--surface);
+  border-left-color: var(--primary);
+  color: var(--text);
+}
+.sideNavItemActive .sideNavIcon { color: var(--primary); }
+.sideNavIcon { width: 16px; display: inline-flex; justify-content: center; color: var(--muted); }
+.sideFoot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.backLink {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 8px;
+}
+.backLink:hover { color: var(--text); }
+.networkBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.networkDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: none;
+}
+
+/* Collapsed rail: icon-only, default state on desktop so the terminal gets the width -
+   matches the reference's own collapsible left panel. Scoped to the sidebar's own
+   persistent-column breakpoint; the mobile drawer below always shows full labels
+   regardless of this state. */
+@media (min-width: 901px) {
+  .sidebarCollapsed { width: 72px; flex: 0 0 72px; padding: 28px 12px; }
+  .sidebarCollapsed .sideTop { justify-content: center; }
+  .sidebarCollapsed .wordmark { padding: 0; }
+  .sidebarCollapsed .sideNavItem { justify-content: center; padding: 10px 0; border-left: none; }
+  .sidebarCollapsed .sideNavItemActive { border-radius: 10px; }
+  .sidebarCollapsed .navLabel { display: none; }
+  .sidebarCollapsed .backLink { display: flex; justify-content: center; }
+  .sidebarCollapsed .networkBadge { justify-content: center; padding: 8px; }
+}
+
+/* ---- Body ---- */
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 32px;
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbarTitle { flex: 1; min-width: 0; }
+.topbar h1 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  margin: 0 0 2px;
+}
+.topbar p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbarAddr {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.main {
+  max-width: 1760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---- Mobile nav: below this width the fixed 240px sidebar left no real room for page
+   content (every word wrapped onto its own line) - it becomes an off-canvas drawer
+   instead, toggled from the topbar. ---- */
+.navToggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  flex: none;
+}
+.navBackdrop { display: none; }
+
+@media (max-width: 900px) {
+  .navToggle { display: inline-flex; align-items: center; justify-content: center; }
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: 260px;
+    flex: none;
+    background: var(--bg);
+    transform: translateX(-100%);
+    box-shadow: 24px 0 48px -24px rgba(0, 0, 0, 0.6);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sidebar { transition: transform 0.22s ease; }
+  }
+  .sidebarOpen { transform: translateX(0); }
+  .navBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.55);
+  }
+  .topbar { padding: 16px 16px; gap: 12px; }
+  .topbar h1 { font-size: 1.1rem; }
+  .topbar p { display: none; }
+  .main { padding: 20px 16px 48px; }
+}

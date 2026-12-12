@@ -1,0 +1,323 @@
+/* tastemaker-stamp: screen=trading-terminal | mood=premium-fintech(ember/vortex) | palette=locked | contrast=text-safe */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---- Three-column terminal: the chart column is the dominant element, per the
+   reference layout - narrower fixed rails on either side, everything else to center. ---- */
+.terminal {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+/* Token list collapsed to a thin icon rail — matches the reference's default (collapsed)
+   layout, where the chart claims the freed width instead of a permanent 240px sidebar. */
+.terminalListCollapsed {
+  grid-template-columns: 56px minmax(0, 1fr) 320px;
+}
+@media (max-width: 1100px) {
+  .terminal { grid-template-columns: 1fr; }
+}
+
+.card {
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---- Token list (left) ---- */
+.listHead { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+.listHead h3 { margin: 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.listExpandBtn {
+  border: none;
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .listExpandBtn:hover { color: var(--text); border-color: var(--primary); }
+}
+.tokenListCardCollapsed { padding: 12px 8px; align-items: center; }
+.tokenRailList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-height: 720px;
+  overflow-y: auto;
+  width: 100%;
+}
+.tokenRailItem {
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  padding: 2px;
+  cursor: pointer;
+  display: inline-flex;
+}
+.tokenList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 720px;
+  overflow-y: auto;
+}
+.tokenRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body), sans-serif;
+  width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tokenRow:hover { background: var(--surface-2); }
+}
+.tokenRowActive { background: var(--surface-2); border-color: rgba(255, 90, 46, 0.3); }
+.tokenLogo { width: 26px; height: 26px; border-radius: 50%; flex: none; background: var(--surface-2); object-fit: cover; }
+.tokenLogoFallback {
+  width: 26px; height: 26px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; color: var(--muted); background: var(--surface-2);
+}
+.tokenRowText { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.tokenSymbol { font-size: 13px; font-weight: 700; }
+.tokenName { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tokenPrice { font-size: 12px; font-weight: 700; color: var(--text); flex: none; }
+.tokenListEmpty { font-size: 12.5px; color: var(--muted); padding: 12px 4px; }
+.tokenSearch {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12.5px;
+  font-family: var(--font-body), sans-serif;
+  outline: none;
+}
+.tokenSearch:focus { border-color: var(--primary); }
+.tokenSearch::placeholder { color: var(--muted); }
+
+/* ---- Market header (center): identity + a single horizontal stat-pill row, matching
+   the reference's info bar instead of a stacked price block + separate grid. ---- */
+.marketHead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.marketLogo { width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); object-fit: cover; }
+.marketLogoFallback {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: var(--muted); background: var(--surface-2);
+}
+.marketTitle { display: flex; align-items: baseline; gap: 8px; flex: none; }
+.marketTitle h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.marketSymbol { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+.socialLinks { display: inline-flex; gap: 6px; }
+.socialLinks a { font-size: 13px; color: var(--muted); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .socialLinks a:hover { color: var(--text); }
+}
+
+.aboutBox { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.aboutTitle { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+.aboutText { margin: 0; font-size: 12.5px; color: var(--text); line-height: 1.5; }
+
+.headerPills { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.headerPill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  min-width: 84px;
+}
+.headerPillLabel { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.headerPillValue { font-size: 13px; font-weight: 700; }
+
+.statValueUp { color: var(--green); }
+.statValueDown { color: var(--primary); }
+
+/* Real 1H/24H/7D change chips, the honest subset of fomo's 5M/1H/4H/1D row (we only
+   have these three windows from AVNU's market data). */
+.changeChips { display: flex; gap: 8px; }
+.changeChip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.changeChipLabel { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.changeChipValue { font-size: 12.5px; font-weight: 700; }
+
+/* Timeframe tabs + real session O/H/L/last readout, computed from the actual fetched
+   intraday feed for the selected window (not fabricated candle data). */
+.timeframeRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.timeframeTabs { display: flex; gap: 4px; }
+.timeframeTab {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body), sans-serif;
+}
+.timeframeTabActive { background: var(--surface-2); color: var(--text); }
+.ohlcRow { display: flex; gap: 14px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+.ohlcRow b { color: var(--text); font-weight: 700; }
+
+.chartBox { height: 460px; position: relative; }
+@media (max-width: 1100px) {
+  .chartBox { height: 320px; }
+}
+.chartEmpty { font-size: 12.5px; color: var(--muted); padding: 40px 0; text-align: center; }
+
+/* Chart toolbar: Price/MCap, SMA, download, fullscreen (top) and %/log/auto scale
+   controls (bottom) - all real lightweight-charts / browser features, wired to real data. */
+.chartWrap { display: flex; flex-direction: column; gap: 8px; }
+.chartWrap:fullscreen,
+.chartWrap:-webkit-full-screen {
+  background: var(--bg);
+  padding: 20px;
+  justify-content: center;
+}
+.chartWrap:fullscreen .chartBox,
+.chartWrap:-webkit-full-screen .chartBox {
+  height: calc(100vh - 120px);
+}
+.chartToolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chartToolbarGroup { display: flex; gap: 4px; }
+.chartToolBtn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body), sans-serif;
+}
+.chartToolBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+  .chartToolBtn:not(:disabled):hover { color: var(--text); }
+}
+.chartToolBtnActive { background: var(--surface-2); color: var(--text); }
+
+/* ---- Buy/sell ticket (right) ---- */
+.sideTabs { display: flex; gap: 6px; padding: 3px; background: var(--surface-2); border-radius: 10px; }
+.sideTab {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-body), sans-serif;
+}
+.sideTabActiveBuy { background: rgba(111, 191, 122, 0.16); color: var(--green); }
+.sideTabActiveSell { background: rgba(255, 90, 46, 0.16); color: var(--primary); }
+
+.amountRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.amountInput {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  font-family: var(--font-body), sans-serif;
+}
+.tokenPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  flex: none;
+  font-size: 13px;
+}
+
+.quickRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.quickBtn {
+  padding: 7px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body), sans-serif;
+}
+@media (hover: hover) and (pointer: fine) {
+  .quickBtn:hover { border-color: var(--primary); }
+}
+
+.quoteBox { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.quoteRow { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.quoteRow b { color: var(--text); font-weight: 700; }
+.availableLine { font-size: 11.5px; color: var(--muted); padding: 0 2px; }
+
+/* ---- Positions ---- */
+.positionsList { display: flex; flex-direction: column; gap: 8px; }
+.positionRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.positionIcon {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; color: var(--muted); background: var(--surface);
+}
+.positionLabel { flex: 1; }
+.positionsEmpty { font-size: 12px; color: var(--muted); }
+
+.emptyState { font-size: 12.5px; color: var(--muted); padding: 24px 0; text-align: center; }
